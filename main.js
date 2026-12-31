@@ -159,7 +159,7 @@ const photoTitles = [
   "Flower garden",
 ];
 const gallery = photoTitles
-  .slice(0, 0)
+  .slice(0, 6)
   .map((title, i) => ["chairman-" + i + ".jpg", title]);
 if ($("#portrait")) $("#portrait").onclick = () => show(gallery, 0);
 if ($("#album")) {
