@@ -1,5 +1,7 @@
 # Akash’s Digital Park
 
+[Live demo](https://akash-digital-park.vercel.app/)
+
 An independent real estate portfolio demo by SM Akash. Browse six Digital Park Ltd. residential developments across Mirpur, Bashundhara and Jolshiri Abashon.
 
 ## Run locally
