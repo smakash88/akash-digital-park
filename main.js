@@ -51,6 +51,7 @@ function show(list, index) {
   images = list;
   current = index;
   display(0);
+  viewer.classList.toggle("single", list.length === 1);
   viewer.showModal();
 }
 $("#viewer .row button:first-child").onclick = () => display(-1);
@@ -103,6 +104,9 @@ function render() {
         .filter((i) => area === "All areas" || residences[i][1].includes(area))
     : Array.from({ length: columns }, (_, i) => (start + i) % 6);
   $("#cards").replaceChildren();
+  $("#projects h2").textContent = expanded
+    ? "All residences"
+    : "Featured residences";
   ids.forEach((i) => {
     const [name, location] = residences[i];
     const b = document.createElement("button");
@@ -145,3 +149,55 @@ $("#nav").onclick = () => {
   if ($("#nav").classList.contains("open")) $("#menu").click();
 };
 render();
+
+const photoTitles = [
+  "Md. Nazrul Islam",
+  "Shanghai waterfront",
+  "In the lounge",
+  "A walk among the trees",
+  "Genting SkyWorlds",
+  "Flower garden",
+];
+const gallery = photoTitles
+  .slice(0, 0)
+  .map((title, i) => ["chairman-" + i + ".jpg", title]);
+if ($("#portrait")) $("#portrait").onclick = () => show(gallery, 0);
+if ($("#album")) {
+  gallery.slice(1).forEach(([src, title], index) => {
+    const b = document.createElement("button");
+    const img = new Image();
+    img.loading = "lazy";
+    img.alt = title;
+    img.src = src;
+    b.append(img);
+    b.onclick = () => show(gallery, index + 1);
+    $("#album").append(b);
+  });
+  $("#openAlbum").onclick = () => show(gallery, 0);
+}
+let touch;
+viewer.addEventListener(
+  "touchstart",
+  (e) => {
+    touch = e.touches.length === 1 ? e.touches[0] : null;
+  },
+  { passive: true },
+);
+viewer.addEventListener(
+  "touchend",
+  (e) => {
+    if (!touch) return;
+    const dx = e.changedTouches[0].clientX - touch.clientX,
+      dy = e.changedTouches[0].clientY - touch.clientY;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5)
+      display(dx < 0 ? 1 : -1);
+    touch = null;
+  },
+  { passive: true },
+);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && $("#nav").classList.contains("open")) {
+    $("#menu").click();
+    $("#menu").focus();
+  }
+});

@@ -638,3 +638,55 @@ dialog::backdrop {
     transition: none !important;
   }
 }
+
+#portrait {
+  position: relative;
+  cursor: zoom-in;
+  overflow: hidden;
+  border-radius: 4px;
+}
+#portrait img {
+  aspect-ratio: 1.08;
+  object-position: 79% 45%;
+}
+#portrait:after {
+  content: "↗";
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  padding: 10px 14px;
+  background: var(--paper);
+  border-radius: 50%;
+  font-size: 20px;
+}
+#album button {
+  border-radius: 3px;
+  flex: 1;
+}
+#chairman h2 {
+  margin-bottom: 14px;
+}
+#chairman p {
+  line-height: 1.65;
+}
+#viewer.single .row {
+  display: none;
+}
+#viewer img {
+  touch-action: pan-y pinch-zoom;
+}
+#careers .row {
+  gap: 22px;
+}
+#chairman:not(:has(#portrait)) {
+  display: block;
+  max-width: 760px;
+}
+@media (max-width: 680px) {
+  #careers .space {
+    padding: 36px 0;
+  }
+  #album {
+    gap: 6px;
+  }
+}
