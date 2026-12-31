@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Akash’s Digital Park — Residences in Dhaka</title>
+    <meta
+      name="description"
+      content="Explore apartments in Mirpur, Bashundhara and Jolshiri Abashon. Browse floor plans and maps in this independent portfolio concept."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preload" as="image" href="hero.png" />
+  </head>
+  <body>
+    <svg style="position: absolute; width: 0; height: 0" aria-hidden="true">
+      <defs>
+        <symbol id="arrow" viewBox="0 0 24 24">
+          <path d="M2 12h19m-7-7 7 7-7 7" />
+        </symbol>
+        <symbol id="pin" viewBox="0 0 24 24">
+          <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1116 0Z" />
+          <circle cx="12" cy="10" r="2.8" />
+        </symbol>
+        <symbol id="logo" viewBox="0 0 54 54">
+          <path
+            d="M2 48V22L17 13v35H9V26L29 4v44h-6V19l20 11v18h-7V14l15 8v26"
+            stroke-width="2.1"
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <main>
+      <div id="home">
+        <header>
+          <div class="wrap bar">
+            <a class="brand" href="#home"
+              ><svg><use href="#logo" /></svg
+              ><span>Akash’s<small>DIGITAL PARK</small></span></a
+            >
+            <nav id="nav">
+              <a href="#home">Home</a><a href="#projects">Projects</a
+              ><a href="#about">About</a>
+            </nav>
+            <a class="button outline" href="#contact"
+              >Get in touch <svg class="up"><use href="#arrow" /></svg
+            ></a>
+            <button
+              id="menu"
+              aria-controls="nav"
+              aria-expanded="false"
+              aria-label="Toggle navigation"
+            >
+              ☰
+            </button>
+          </div>
+        </header>
+        <div class="wrap lead">
+          <div class="kicker">Independent portfolio concept</div>
+          <h1>A better way<br />to live in <em>Dhaka.</em></h1>
+          <p>
+            Explore homes in Bashundhara, Mirpur and Jolshiri Abashon, with room
+            for your family to grow.
+          </p>
+          <a class="button" href="#projects"
+            >Explore projects <svg><use href="#arrow" /></svg
+          ></a>
+        </div>
+        <div class="wrap baseline">
+          <a href="#projects"
+            ><svg><use href="#arrow" /></svg> Scroll to explore</a
+          ><span
+            ><svg><use href="#pin" /></svg> Dhaka, Bangladesh</span
+          >
+        </div>
+      </div>
+      <section class="wrap space" id="projects">
+        <div class="kicker">Property portfolio</div>
+        <div class="row">
+          <h2>Featured residences</h2>
+          <div class="arrows">
+            <button aria-label="Previous projects" id="prev">
+              <svg><use href="#arrow" /></svg></button
+            ><button aria-label="Next projects" id="next">
+              <svg><use href="#arrow" /></svg>
+            </button>
+          </div>
+        </div>
+        <div id="cards"></div>
+        <div class="row below">
+          <button class="text" id="expand">View all 6 projects</button>
+          <div id="filters" hidden>
+            <label
+              >Area
+              <select>
+                <option>All areas</option>
+                <option>Bashundhara</option>
+                <option>Mirpur</option>
+                <option>Jolshiri</option>
+              </select></label
+            >
+          </div>
+          <span id="position" aria-live="polite"></span>
+        </div>
+      </section>
+      <section id="about">
+        <div class="wrap space split">
+          <div>
+            <div class="kicker">About the project</div>
+            <h2>Six properties.<br /><em>Three areas.</em></h2>
+          </div>
+          <div>
+            <p>
+              Akash’s Digital Park is an independent portfolio project by SM
+              Akash, exploring six residential developments by Digital Park Ltd.
+              in Dhaka.
+            </p>
+            <p>
+              Browse by neighborhood, open a floor plan or view a location map.
+              Contact Digital Park Ltd. directly to confirm details and
+              availability.
+            </p>
+            <a class="text" href="https://www.digitalparkltd.com.bd/"
+              >Visit Digital Park Ltd. ↗</a
+            >
+          </div>
+        </div>
+      </section>
+      <footer id="contact">
+        <div class="wrap space">
+          <div class="kicker">Contact</div>
+          <h2>Contact Digital Park Ltd.</h2>
+          <div class="contact">
+            <div>
+              <h4>Apartment &amp; land enquiries</h4>
+              <a href="tel:+8801552471117">+880 1552 471117</a><br /><a
+                href="mailto:dpl.bd.info@gmail.com"
+                >dpl.bd.info@gmail.com</a
+              >
+            </div>
+            <div>
+              <h4>Mirpur office</h4>
+              House 658, 3rd floor, Road 09, Avenue 04<br />Mirpur DOHS, Dhaka,
+              Bangladesh<br /><a
+                href="https://maps.google.com/?q=House+658+Road+09+Avenue+04+Mirpur+DOHS+Dhaka"
+                target="_blank"
+                rel="noopener"
+                >Get directions ↗</a
+              >
+            </div>
+            <div>
+              <h4>Office hours</h4>
+              Saturday – Thursday, 9 am – 5 pm<br />Closed on Fridays
+            </div>
+          </div>
+          <div class="row end">
+            <span
+              >Akash’s Digital Park · Concept redesign<br />Project images and
+              contact details from
+              <a href="https://www.digitalparkltd.com.bd/">Digital Park Ltd.</a>
+              Cover artwork is illustrative.</span
+            ><a href="#home">Back to top ↑</a>
+          </div>
+        </div>
+      </footer>
+    </main>
+    <dialog id="project">
+      <button class="close" aria-label="Close project">×</button>
+      <div id="info"></div>
+    </dialog>
+    <dialog id="viewer" aria-label="Image gallery">
+      <button class="close" aria-label="Close image">×</button><img alt="" />
+      <div class="row">
+        <button aria-label="Previous image">←</button
+        ><span aria-live="polite"></span
+        ><button aria-label="Next image">→</button>
+      </div>
+    </dialog>
+    <script src="plans.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>
